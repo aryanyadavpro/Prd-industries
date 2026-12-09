@@ -52,7 +52,8 @@
 - [x] Performance Pass: Next.js image optimization configured (AVIF/WebP formats, 30-day cache TTL, device/image sizes), React `cache()` wrapped around Supabase query functions to deduplicate per-request queries.
 - [x] Neumorphism (Soft UI) Redesign Pass: Integrated soft clay theme (#E0E5EC background, #3D4852 high contrast text, #6C63FF accent), loaded Plus Jakarta Sans & DM Sans fonts, dual RGBA extruded & inset shadow system, refactored UI primitives (Button, Card, SectionHeading), layout (Navbar, Footer), feature components (ProductCard, ProductsFilter, SpecTable, EnquiryForm), and all 5 pages.
 - [x] Home Page Hero Bento Grid & Visual Refactor: Generated high-resolution industrial facility hero background (`public/images/hero-bg.png`), restructured Home Page hero into an asymmetric Bento Grid (8-col main card + 4-col metric cards), fixed font inheritance for `Plus Jakarta Sans` and `DM Sans` in `globals.css`.
-- [ ] Next task: Vercel deployment & production verification.
+- [x] Supabase Resilience & Fallback: Added `formatSupabaseError` (summarizes HTML/Cloudflare 526 hibernation responses cleanly), `try/catch` + `console.warn` + seeded catalog fallback in `lib/supabase/queries.ts`, and non-blocking `try/catch` on enquiry DB inserts in `app/api/enquiry/route.ts`.
+- [ ] Next task: Restore paused Supabase project (`igftwbpstdreixoloeok`) in Supabase Dashboard, then Vercel deployment & production verification.
 
 ## Log
 _(One line per completed milestone — append only, oldest first)_
@@ -66,3 +67,4 @@ _(One line per completed milestone — append only, oldest first)_
 - `2026-08-04` — Performance pass: image optimization in `next.config.ts` (AVIF/WebP, 30d TTL), React request caching on database queries.
 - `2026-08-04` — Neumorphism (Soft UI) redesign: complete theme overhaul with dual RGBA shadows, Plus Jakarta Sans & DM Sans fonts, soft clay components across all 5 pages.
 - `2026-08-04` — Home Page Bento Grid & Hero image: generated industrial background image, restructured hero into 8+4 bento grid layout, resolved font inheritance.
+- `2026-12-09` — Supabase resilience pass: summarized Cloudflare/HTML errors cleanly, added fallback catalog data for paused/unreachable Supabase, and hardened enquiry insert error handling.
